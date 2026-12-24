@@ -3,12 +3,15 @@ import { privacy } from "./data/privacy";
 import { normalizePath, resolveRoute, routePaths } from "./routes";
 
 const homeMeta = {
-  title: "Software y automatización en Colombia | Sevar Digital",
+  title: "Software y automatización para empresas | Sevar Digital",
   description:
-    "Desarrollo web, software a la medida, automatización de procesos y agentes de inteligencia artificial para empresas en Colombia. Diagnóstico gratuito.",
+    "Desarrollo web, software a la medida, automatización de procesos e inteligencia artificial para empresas de cualquier país. Diagnóstico gratuito.",
 };
 
 const organizationId = `${site.url}#organization`;
+
+// The business serves clients anywhere, so no city or country is declared.
+const areaServed = "Worldwide";
 
 const organization = {
   "@type": "Organization",
@@ -18,15 +21,21 @@ const organization = {
   logo: `${site.url}icons/sevar-icon-512.png`,
   slogan: site.slogan,
   description:
-    "Empresa tecnológica colombiana de desarrollo de software, automatización e inteligencia artificial para empresas.",
-  areaServed: "CO",
+    "Empresa tecnológica de desarrollo de software, automatización e inteligencia artificial para empresas.",
+  areaServed,
+  knowsAbout: [
+    "Desarrollo de software",
+    "Desarrollo de páginas web",
+    "Automatización empresarial",
+    "Inteligencia artificial",
+  ],
   email: site.email,
   contactPoint: {
     "@type": "ContactPoint",
     contactType: "sales",
     telephone: `+${site.whatsapp.number}`,
     email: site.email,
-    areaServed: "CO",
+    areaServed,
     availableLanguage: "es",
   },
   sameAs: Object.values(site.social).filter(Boolean),
@@ -37,7 +46,7 @@ const website = {
   "@id": `${site.url}#website`,
   name: site.name,
   url: site.url,
-  inLanguage: "es-CO",
+  inLanguage: "es",
   publisher: { "@id": organizationId },
 };
 
@@ -46,19 +55,34 @@ const absoluteUrl = (path) => new URL(path, site.url).href;
 const escapeHtml = (value) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
-function buildStructuredData(service, url) {
-  if (!service) return [organization, website];
-
-  const crumbs = [
+function getCrumbs(service, url) {
+  const parent = service.isIndustry
+    ? { name: "Industrias", item: `${site.url}#industrias` }
+    : { name: "Servicios", item: `${site.url}#servicios` };
+  return [
     { name: "Inicio", item: site.url },
-    service.isIndustry
-      ? { name: "Industrias", item: `${site.url}#industrias` }
-      : { name: "Servicios", item: `${site.url}#servicios` },
+    parent,
     { name: service.title, item: url },
   ];
+}
+
+function buildStructuredData(service, url, { title, description }) {
+  const webPage = {
+    "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    name: title,
+    description,
+    inLanguage: "es",
+    isPartOf: { "@id": website["@id"] },
+    about: { "@id": service ? `${url}#service` : organizationId },
+  };
+  if (!service) return [organization, website, webPage];
 
   return [
     organization,
+    website,
+    { ...webPage, breadcrumb: { "@id": `${url}#breadcrumb` } },
     {
       "@type": "Service",
       "@id": `${url}#service`,
@@ -67,14 +91,24 @@ function buildStructuredData(service, url) {
       description: service.meta.description,
       url,
       provider: { "@id": organizationId },
-      areaServed: { "@type": "Country", name: "Colombia" },
+      areaServed,
     },
     {
       "@type": "BreadcrumbList",
-      itemListElement: crumbs.map((crumb, index) => ({
+      "@id": `${url}#breadcrumb`,
+      itemListElement: getCrumbs(service, url).map((crumb, index) => ({
         "@type": "ListItem",
         position: index + 1,
         ...crumb,
+      })),
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${url}#faq`,
+      mainEntity: service.faqs.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
       })),
     },
   ];
@@ -84,11 +118,12 @@ function buildStructuredData(service, url) {
 export function renderHead(pathname) {
   const { page, isPrivacy } = resolveRoute(pathname);
   const current = isPrivacy ? privacy : page;
-  const { title, description } = current ? current.meta : homeMeta;
+  const meta = current ? current.meta : homeMeta;
+  const { title, description } = meta;
   const url = absoluteUrl(current ? current.path : "/");
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
-    "@graph": buildStructuredData(page, url),
+    "@graph": buildStructuredData(page, url, meta),
   }).replace(/</g, "\\u003c");
 
   return [

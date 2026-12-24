@@ -1,9 +1,9 @@
 export default {
   title: "Software para comercios",
   meta: {
-    title: "Software para comercios y tiendas en Colombia | Sevar Digital",
+    title: "Software para comercios y tiendas | Sevar Digital",
     description:
-      "Tienda en línea, inventario, pedidos y atención al cliente para comercios en Colombia. Conecta lo que vendes en el local y en internet.",
+      "Tienda en línea, inventario, pedidos y atención al cliente para comercios. Conecta lo que vendes en el local y en internet.",
   },
   h1: "Software para comercios que venden en el local y en internet",
   intro:

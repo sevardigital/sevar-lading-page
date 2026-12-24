@@ -1,7 +1,8 @@
 import { ArrowRight } from "lucide-react";
+import { industries } from "../../data/industries";
 import { getServiceById } from "../../data/service-pages";
 
-export default function RelatedServices({ ids }) {
+export default function RelatedServices({ ids, currentPath }) {
   return (
     <section className="pt-4 pb-16 md:pb-24">
       <div className="container mx-auto px-6">
@@ -22,6 +23,22 @@ export default function RelatedServices({ ids }) {
               </li>
             );
           })}
+        </ul>
+
+        <h3 className="text-lg font-semibold text-brand-light mt-10 mb-2">Soluciones por sector</h3>
+        <ul className="flex flex-wrap gap-x-6">
+          {industries
+            .filter(({ path }) => path !== currentPath)
+            .map(({ id, path, name }) => (
+              <li key={id}>
+                <a
+                  href={path}
+                  className="inline-flex items-center min-h-11 text-gray-300 hover:text-brand-secondary underline decoration-white/30 underline-offset-4 transition-colors duration-300"
+                >
+                  Software para {name.toLowerCase()}
+                </a>
+              </li>
+            ))}
         </ul>
       </div>
     </section>

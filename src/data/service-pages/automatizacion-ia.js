@@ -1,10 +1,10 @@
 export default {
   meta: {
-    title: "Automatización con IA y agentes para empresas | Sevar Digital",
+    title: "Inteligencia artificial para empresas | Sevar Digital",
     description:
-      "Agentes y asistentes de inteligencia artificial para empresas en Colombia: atienden consultas, clasifican solicitudes y pasan a una persona si hace falta.",
+      "Agentes y asistentes de inteligencia artificial para empresas: atienden consultas, clasifican solicitudes y pasan a una persona si hace falta.",
   },
-  h1: "Inteligencia artificial que trabaja con la información de tu empresa",
+  h1: "Inteligencia artificial para empresas, con tu propia información",
   intro:
     "Creamos agentes y asistentes que interpretan lo que escribe tu cliente, responden con la información que tú autorizas y le pasan la conversación a tu equipo cuando hace falta.",
   visual: "ai",

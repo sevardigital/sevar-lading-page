@@ -29,7 +29,7 @@ export default function ServicePage({ service }) {
           </div>
         </section>
         <ServiceFaqs faqs={service.faqs} raised={service.sections.length % 2 === 0} />
-        <RelatedServices ids={service.related} />
+        <RelatedServices ids={service.related} currentPath={service.path} />
         <CTASection
           service={selectedService}
           onServiceChange={setSelectedService}

@@ -1,9 +1,9 @@
 export default {
   title: "Software para hoteles",
   meta: {
-    title: "Software para hoteles en Colombia | Sevar Digital",
+    title: "Software para hoteles | Sevar Digital",
     description:
-      "Sitio web con reservas, atención automática de consultas y sistemas a la medida para hoteles y hostales en Colombia. Cuéntanos cómo trabajas hoy.",
+      "Sitio web con reservas, atención automática de consultas y sistemas a la medida para hoteles y hostales. Cuéntanos cómo trabajas hoy.",
   },
   h1: "Software para hoteles que ordena reservas, consultas y tareas",
   intro:

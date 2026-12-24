@@ -1,9 +1,9 @@
 export default {
   title: "Software para clínicas",
   meta: {
-    title: "Software para clínicas en Colombia | Sevar Digital",
+    title: "Software para clínicas | Sevar Digital",
     description:
-      "Citas en línea, recordatorios y procesos administrativos en orden para clínicas y consultorios en Colombia. Cuéntanos cómo atiendes hoy.",
+      "Citas en línea, recordatorios y procesos administrativos en orden para clínicas y consultorios. Cuéntanos cómo atiendes hoy.",
   },
   h1: "Software para clínicas y consultorios con la agenda bajo control",
   intro:

@@ -2,9 +2,9 @@ export default {
   meta: {
     title: "Hosting y mantenimiento web para empresas | Sevar Digital",
     description:
-      "Administramos el hosting, el dominio, las actualizaciones y las copias de seguridad de tu sitio o aplicación.",
+      "Administramos el hosting, el dominio, las actualizaciones y las copias de seguridad de tu sitio web o aplicación. Para empresas de cualquier país.",
   },
-  h1: "Alguien a cargo de que tu sitio y tus sistemas sigan funcionando",
+  h1: "Hosting y mantenimiento web para que tu sitio siga funcionando",
   intro:
     "Un sitio publicado no se cuida solo: los dominios vencen, los programas se actualizan y los errores aparecen. Nos encargamos de esa parte para que tú te ocupes del negocio.",
   visual: "hosting",
