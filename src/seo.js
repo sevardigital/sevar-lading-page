@@ -1,5 +1,6 @@
 import { site } from "./config/site";
 import { privacy } from "./data/privacy";
+import { savingsCalculator } from "./data/savings-calculator";
 import { normalizePath, resolveRoute, routePaths } from "./routes";
 
 const homeMeta = {
@@ -116,8 +117,8 @@ function buildStructuredData(service, url, { title, description }) {
 
 // Page-specific <head> tags. index.html holds the ones shared by every page.
 export function renderHead(pathname) {
-  const { page, isPrivacy } = resolveRoute(pathname);
-  const current = isPrivacy ? privacy : page;
+  const { page, isPrivacy, isCalculator } = resolveRoute(pathname);
+  const current = (isPrivacy && privacy) || (isCalculator && savingsCalculator) || page;
   const meta = current ? current.meta : homeMeta;
   const { title, description } = meta;
   const url = absoluteUrl(current ? current.path : "/");

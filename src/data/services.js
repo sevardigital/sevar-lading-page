@@ -1,8 +1,10 @@
 import { AppWindow, Bot, Globe, Rocket, Server, Workflow } from "lucide-react";
 
+// `code` identifies the service in the CRM catalog
 export const services = [
   {
     id: "landing-pages",
+    code: "SEV-001",
     path: "/landing-pages",
     icon: Rocket,
     title: "Landing pages",
@@ -17,6 +19,7 @@ export const services = [
   },
   {
     id: "desarrollo-web",
+    code: "SEV-002",
     path: "/desarrollo-web",
     icon: Globe,
     title: "Desarrollo web empresarial",
@@ -31,6 +34,7 @@ export const services = [
   },
   {
     id: "automatizacion-empresarial",
+    code: "SEV-004",
     path: "/automatizacion-empresarial",
     icon: Workflow,
     title: "Automatización empresarial",
@@ -45,6 +49,7 @@ export const services = [
   },
   {
     id: "automatizacion-ia",
+    code: "SEV-005",
     path: "/automatizacion-con-ia",
     icon: Bot,
     title: "Automatización con inteligencia artificial",
@@ -59,6 +64,7 @@ export const services = [
   },
   {
     id: "software-personalizado",
+    code: "SEV-003",
     path: "/software-personalizado",
     icon: AppWindow,
     title: "Software personalizado",
@@ -73,6 +79,7 @@ export const services = [
   },
   {
     id: "hosting-mantenimiento",
+    code: "SEV-006",
     path: "/hosting-y-mantenimiento",
     icon: Server,
     title: "Hosting y mantenimiento",
