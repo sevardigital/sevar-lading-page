@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import { services } from "../data/services";
+import { otherProject, services } from "../data/services";
 import { buildWhatsappUrl } from "../config/site";
 import { privacy } from "../data/privacy";
 import { buildLead, buildLeadMessage, hasLeadsEndpoint, submitLead } from "../services/leads";
@@ -131,6 +131,7 @@ export default function ContactForm({ service, onServiceChange }) {
             {title}
           </option>
         ))}
+        <option value={otherProject}>{otherProject}</option>
       </Field>
 
       <Field as="textarea" label="¿Qué necesitas resolver?" rows={4} required {...bind("message")} />

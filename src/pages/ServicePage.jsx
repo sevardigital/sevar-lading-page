@@ -5,6 +5,7 @@ import ServiceHero from "../components/service/ServiceHero";
 import ServiceSection from "../components/service/ServiceSection";
 import ServiceFaqs from "../components/service/ServiceFaqs";
 import RelatedServices from "../components/service/RelatedServices";
+import OpenScope from "../components/OpenScope";
 import CTASection from "../components/CTASection";
 import Footer from "../components/Footer";
 
@@ -22,7 +23,12 @@ export default function ServicePage({ service }) {
         {service.sections.map((name, index) => (
           <ServiceSection key={name} name={name} content={service[name]} raised={index % 2 === 1} />
         ))}
-        <ServiceFaqs faqs={service.faqs} raised={service.sections.length % 2 === 1} />
+        <section className={`py-16 md:py-24 ${service.sections.length % 2 === 1 ? "bg-brand-surface" : ""}`}>
+          <div className="container mx-auto px-6">
+            <OpenScope onRequestQuote={setSelectedService} />
+          </div>
+        </section>
+        <ServiceFaqs faqs={service.faqs} raised={service.sections.length % 2 === 0} />
         <RelatedServices ids={service.related} />
         <CTASection
           service={selectedService}

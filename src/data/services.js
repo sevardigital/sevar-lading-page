@@ -86,3 +86,6 @@ export const services = [
     examples: "Sitios web, aplicaciones internas, dominios y servicios en la nube.",
   },
 ];
+
+// Form option for anything outside the list above
+export const otherProject = "Otra automatización o proyecto";

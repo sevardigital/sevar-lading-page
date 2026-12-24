@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { ArrowRight, Check } from "lucide-react";
+import OpenScope from "./OpenScope";
 import { services } from "../data/services";
 
 export default function Services({ onRequestQuote }) {
@@ -94,6 +95,10 @@ export default function Services({ onRequestQuote }) {
               <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-brand-primary opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
             </motion.article>
           ))}
+        </div>
+
+        <div className="mt-6 lg:mt-8">
+          <OpenScope onRequestQuote={onRequestQuote} headingLevel="h3" />
         </div>
       </div>
     </section>

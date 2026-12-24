@@ -1,6 +1,6 @@
 import { BriefcaseBusiness, Building2, Hotel, Stethoscope, Store, UtensilsCrossed } from "lucide-react";
 
-// Industries with a path have their own page in src/data/industry-pages/
+// The text of each industry page is in src/data/industry-pages/
 export const industries = [
   {
     icon: Hotel,
@@ -25,16 +25,22 @@ export const industries = [
   },
   {
     icon: Stethoscope,
+    id: "clinicas",
+    path: "/software-para-clinicas",
     name: "Clínicas",
     solutions: "Agendamiento de citas y optimización administrativa.",
   },
   {
     icon: Store,
+    id: "comercios",
+    path: "/software-para-comercios",
     name: "Comercios",
     solutions: "Inventarios, comercio electrónico y atención al cliente.",
   },
   {
     icon: BriefcaseBusiness,
+    id: "empresas-de-servicios",
+    path: "/software-para-empresas-de-servicios",
     name: "Empresas de servicios",
     solutions: "CRM, automatización documental y gestión de procesos.",
   },
