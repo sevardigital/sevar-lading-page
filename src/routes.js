@@ -1,6 +1,10 @@
 import { servicePages } from "./data/service-pages";
+import { industryPages } from "./data/industry-pages";
+import { privacy } from "./data/privacy";
 
-export const routePaths = ["/", ...servicePages.map((page) => page.path)];
+const contentPages = [...servicePages, ...industryPages];
+
+export const routePaths = ["/", ...contentPages.map((page) => page.path), privacy.path];
 
 export const normalizePath = (pathname) => pathname.replace(/\/+$/, "") || "/";
 
@@ -8,5 +12,8 @@ export const normalizePath = (pathname) => pathname.replace(/\/+$/, "") || "/";
 // because only the prerendered files exist.
 export function resolveRoute(pathname) {
   const path = normalizePath(pathname);
-  return { service: servicePages.find((page) => page.path === path) ?? null };
+  return {
+    page: contentPages.find((page) => page.path === path) ?? null,
+    isPrivacy: path === privacy.path,
+  };
 }

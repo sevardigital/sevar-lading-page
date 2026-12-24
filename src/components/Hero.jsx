@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { motion, useReducedMotion, useTime, useTransform } from "framer-motion";
 import { ArrowRight, ChevronRight, TrendingUp } from "lucide-react";
 import logo from "../assets/brand/logo-symbol.webp";
+import { site } from "../config/site";
 
 const ORBIT_DURATION = 90000;
 
@@ -248,21 +249,20 @@ export default function Hero() {
                     className="text-xs lg:text-[11px] xl:text-xs font-medium uppercase tracking-wider lg:tracking-normal xl:tracking-wider lg:whitespace-nowrap"
                     style={{ color: "#C084FC" }}
                   >
-                    Software · Automatización<span className="hidden sm:inline"> · </span>
-                    <span className="block sm:inline">Inteligencia artificial</span>
+                    {site.slogan}
                   </span>
                 </div>
               </motion.div>
 
-              {/* Headline */}
+              {/* Headline. It moves in but never starts hidden: it is the largest
+                  element on phones, so hiding it delays the first useful view. */}
               <motion.h1
-                initial={{ opacity: 0, y: 40 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, delay: 0.35 }}
-                className="mb-5 sm:mb-8 font-bold text-brand-light tracking-tight leading-[1.12] text-[clamp(2.5rem,12.5vw,3.25rem)] sm:text-6xl lg:text-5xl xl:text-6xl"
+                initial={{ y: 24 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7 }}
+                className="mb-5 sm:mb-8 font-bold text-brand-light tracking-tight leading-[1.12] text-balance text-[clamp(1.9rem,9.4vw,3rem)] sm:text-6xl lg:text-5xl xl:text-6xl"
               >
-                Tecnología <br className="sm:hidden" />
-                que <br className="hidden sm:block" />
+                Software y{" "}
                 <span
                   className="inline-block pb-[0.12em] -mb-[0.12em]"
                   style={{
@@ -272,23 +272,22 @@ export default function Hero() {
                     backgroundClip: "text",
                   }}
                 >
-                  impulsa
+                  automatización
                 </span>{" "}
-                <br className="sm:hidden" />
-                tu negocio.
+                para empresas en Colombia
               </motion.h1>
 
               {/* Subtitle */}
               <motion.p
-                initial={{ opacity: 0, y: 30 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.8, delay: 0.6 }}
+                initial={{ y: 18 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.7 }}
                 className="mb-7 sm:mb-10 max-w-lg text-base leading-7 sm:text-[1.1rem] sm:leading-[1.85]"
                 style={{ color: "#BDBDBD" }}
               >
-                Desarrollamos soluciones tecnológicas que transforman empresas, automatizan
-                procesos y convierten los desafíos de tu negocio en oportunidades de
-                crecimiento.
+                Creamos sitios web, sistemas a la medida y agentes de inteligencia artificial
+                que le quitan trabajo repetitivo a tu equipo. Cuéntanos qué quieres mejorar y
+                te proponemos por dónde empezar.
               </motion.p>
 
               {/* CTA Buttons */}

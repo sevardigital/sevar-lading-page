@@ -1,6 +1,7 @@
 import { Facebook, Instagram, Linkedin, Mail, Music2, Phone, Youtube } from "lucide-react";
 import logo from "../assets/brand/logo-symbol.webp";
 import { buildWhatsappUrl, site } from "../config/site";
+import { privacy } from "../data/privacy";
 import { services } from "../data/services";
 
 const companyLinks = [
@@ -24,8 +25,8 @@ const socialNetworks = [
 const tapClass = "flex items-center min-h-11 py-2 leading-snug lg:min-h-8 lg:py-1";
 const linkClass = `${tapClass} text-gray-400 hover:text-brand-secondary transition`;
 
-export default function Footer({ isHome = true }) {
-  const sectionHref = (href) => (isHome || href === "#contacto" ? href : `/${href}`);
+export default function Footer({ isHome = true, hasContactForm = true }) {
+  const sectionHref = (href) => (isHome || (href === "#contacto" && hasContactForm) ? href : `/${href}`);
   const activeNetworks = socialNetworks.filter(({ id }) => site.social[id]);
 
   return (
@@ -143,9 +144,10 @@ export default function Footer({ isHome = true }) {
         </div>
 
         {/* Bottom bar */}
-        <div className="border-t border-white/10 pt-8 text-sm text-gray-400">
+        <div className="border-t border-white/10 pt-6 text-sm text-gray-400 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
           {/* The year may change between the build and the visit */}
           <p suppressHydrationWarning>© {new Date().getFullYear()} {site.name}. Todos los derechos reservados.</p>
+          <a href={privacy.path} className={linkClass}>Política de tratamiento de datos</a>
         </div>
       </div>
     </footer>

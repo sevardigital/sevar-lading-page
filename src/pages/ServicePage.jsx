@@ -8,8 +8,10 @@ import RelatedServices from "../components/service/RelatedServices";
 import CTASection from "../components/CTASection";
 import Footer from "../components/Footer";
 
+// Also renders the industry pages, which have no matching option in the form
 export default function ServicePage({ service }) {
-  const [selectedService, setSelectedService] = useState(service.title);
+  const [selectedService, setSelectedService] = useState(service.isIndustry ? "" : service.title);
+  const topic = service.isIndustry ? service.title.toLowerCase() : `el servicio: ${service.title}`;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -25,7 +27,7 @@ export default function ServicePage({ service }) {
         <CTASection
           service={selectedService}
           onServiceChange={setSelectedService}
-          whatsappMessage={`Hola, vengo de tu página web y quiero información sobre el servicio: ${service.title}.`}
+          whatsappMessage={`Hola, vengo de tu página web y quiero información sobre ${topic}.`}
         />
       </main>
       <Footer isHome={false} />

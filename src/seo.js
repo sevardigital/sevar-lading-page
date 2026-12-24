@@ -1,10 +1,11 @@
 import { site } from "./config/site";
+import { privacy } from "./data/privacy";
 import { normalizePath, resolveRoute, routePaths } from "./routes";
 
 const homeMeta = {
-  title: "Sevar Digital | Software, Automatización e Inteligencia Artificial",
+  title: "Software y automatización en Colombia | Sevar Digital",
   description:
-    "Impulsa tu empresa con Sevar Digital. Desarrollo web, software personalizado, automatización empresarial, inteligencia artificial y soluciones cloud.",
+    "Desarrollo web, software a la medida, automatización de procesos y agentes de inteligencia artificial para empresas en Colombia. Diagnóstico gratuito.",
 };
 
 const organizationId = `${site.url}#organization`;
@@ -19,6 +20,25 @@ const organization = {
   description:
     "Empresa tecnológica colombiana de desarrollo de software, automatización e inteligencia artificial para empresas.",
   areaServed: "CO",
+  email: site.email,
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    telephone: `+${site.whatsapp.number}`,
+    email: site.email,
+    areaServed: "CO",
+    availableLanguage: "es",
+  },
+  sameAs: Object.values(site.social).filter(Boolean),
+};
+
+const website = {
+  "@type": "WebSite",
+  "@id": `${site.url}#website`,
+  name: site.name,
+  url: site.url,
+  inLanguage: "es-CO",
+  publisher: { "@id": organizationId },
 };
 
 const absoluteUrl = (path) => new URL(path, site.url).href;
@@ -27,11 +47,13 @@ const escapeHtml = (value) =>
   value.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 
 function buildStructuredData(service, url) {
-  if (!service) return [organization];
+  if (!service) return [organization, website];
 
   const crumbs = [
     { name: "Inicio", item: site.url },
-    { name: "Servicios", item: `${site.url}#servicios` },
+    service.isIndustry
+      ? { name: "Industrias", item: `${site.url}#industrias` }
+      : { name: "Servicios", item: `${site.url}#servicios` },
     { name: service.title, item: url },
   ];
 
@@ -60,12 +82,13 @@ function buildStructuredData(service, url) {
 
 // Page-specific <head> tags. index.html holds the ones shared by every page.
 export function renderHead(pathname) {
-  const { service } = resolveRoute(pathname);
-  const { title, description } = service ? service.meta : homeMeta;
-  const url = absoluteUrl(service ? service.path : "/");
+  const { page, isPrivacy } = resolveRoute(pathname);
+  const current = isPrivacy ? privacy : page;
+  const { title, description } = current ? current.meta : homeMeta;
+  const url = absoluteUrl(current ? current.path : "/");
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
-    "@graph": buildStructuredData(service, url),
+    "@graph": buildStructuredData(page, url),
   }).replace(/</g, "\\u003c");
 
   return [

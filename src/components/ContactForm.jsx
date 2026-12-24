@@ -2,6 +2,7 @@ import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { services } from "../data/services";
 import { buildWhatsappUrl } from "../config/site";
+import { privacy } from "../data/privacy";
 import { buildLead, buildLeadMessage, hasLeadsEndpoint, submitLead } from "../services/leads";
 
 const emptyValues = { name: "", company: "", email: "", phone: "", message: "" };
@@ -142,6 +143,14 @@ export default function ContactForm({ service, onServiceChange }) {
         {sending ? "Enviando..." : "Solicitar diagnóstico gratuito"}
         <ArrowRight size={20} aria-hidden="true" />
       </button>
+
+      <p className="text-sm text-gray-400">
+        Al continuar, autorizas el uso de tus datos para responder tu solicitud, según nuestra{" "}
+        <a href={privacy.path} className="text-brand-secondary underline">
+          política de tratamiento de datos
+        </a>
+        .
+      </p>
 
       {!hasLeadsEndpoint && (
         <p className="text-sm text-gray-400">

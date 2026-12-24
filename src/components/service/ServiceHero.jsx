@@ -2,6 +2,10 @@ import { ArrowRight, ChevronRight } from "lucide-react";
 import ServiceVisual from "./ServiceVisual";
 
 export default function ServiceHero({ service }) {
+  const parent = service.isIndustry
+    ? { href: "/#industrias", label: "Industrias" }
+    : { href: "/#servicios", label: "Servicios" };
+
   return (
     <section className="relative overflow-hidden pt-[5.5rem] pb-16 md:pt-28 md:pb-24">
       <div
@@ -23,8 +27,8 @@ export default function ServiceHero({ service }) {
               <ChevronRight className="w-4 h-4 mr-2" aria-hidden="true" />
             </li>
             <li className="flex items-center">
-              <a href="/#servicios" className="inline-flex items-center min-h-11 hover:text-brand-light transition-colors">
-                Servicios
+              <a href={parent.href} className="inline-flex items-center min-h-11 hover:text-brand-light transition-colors">
+                {parent.label}
               </a>
               <ChevronRight className="w-4 h-4 mx-2" aria-hidden="true" />
             </li>

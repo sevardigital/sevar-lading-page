@@ -3,7 +3,7 @@ import { Menu, X } from "lucide-react";
 import logo from "../assets/brand/logo-symbol.webp";
 import { buildWhatsappUrl, site } from "../config/site";
 
-// Sections that live on the home page, except the contact form that every page has
+// Sections that live on the home page, except the contact form that most pages have
 const menuItems = [
   { label: "Inicio", href: "#inicio" },
   { label: "Servicios", href: "#servicios" },
@@ -14,9 +14,9 @@ const menuItems = [
   { label: "Contacto", href: "#contacto" },
 ];
 
-export default function Navbar({ isHome = true }) {
+export default function Navbar({ isHome = true, hasContactForm = true }) {
   const homeBase = isHome ? "" : "/";
-  const sectionHref = (href) => (href === "#contacto" ? href : `${homeBase}${href}`);
+  const sectionHref = (href) => (href === "#contacto" && hasContactForm ? href : `${homeBase}${href}`);
 
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const navRef = useRef(null);

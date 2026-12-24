@@ -19,6 +19,8 @@ Corporate site built with React, Vite, Tailwind CSS and framer-motion.
 | Services, industries, process, about | `src/data/` |
 | Portfolio and planned demos | `src/data/projects.js` |
 | Service pages (text, questions, page metadata) | `src/data/service-pages/` |
+| Industry pages | `src/data/industry-pages/`, with their `path` in `src/data/industries.js` |
+| Data protection policy | `src/data/privacy.js` |
 | Home metadata and structured data | `src/seo.js` |
 | Brand reference | `docs/brand/BRAND.md` |
 

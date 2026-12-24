@@ -39,6 +39,15 @@ export default function Industries() {
               <div>
                 <h3 className="text-xl font-semibold text-brand-light mb-2">{industry.name}</h3>
                 <p className="text-gray-400 leading-relaxed">{industry.solutions}</p>
+                {industry.path && (
+                  <a
+                    href={industry.path}
+                    className="mt-2 inline-flex items-center gap-2 min-h-11 text-brand-secondary hover:text-brand-light font-medium transition-colors duration-300"
+                  >
+                    Software para {industry.name.toLowerCase()}
+                    <ArrowRight className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  </a>
+                )}
               </div>
             </li>
           ))}
