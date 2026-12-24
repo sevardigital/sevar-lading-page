@@ -33,6 +33,15 @@ also writes the sitemap. To add a service page, add its `path` to
 Components must render the same on the server and in the browser: no `window` or
 random values while rendering.
 
+## Deployment
+
+`Dockerfile` builds the site and serves `dist/` with nginx on port 8080 (settings in
+`nginx.conf`). In Dokploy, choose the Dockerfile build type and point the domain to
+port 8080. Files outside the list in `.dockerignore` do not reach the image.
+
+To send leads to an endpoint, pass `VITE_LEADS_ENDPOINT` as a build argument, not as a
+runtime variable.
+
 ## Contact form
 
 By default the form opens WhatsApp with the message prefilled. To send leads to a
