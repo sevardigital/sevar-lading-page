@@ -4,7 +4,7 @@ export default {
     description:
       "Desarrollamos software a la medida para empresas: CRM, reservas, inventarios y paneles de control que se adaptan a tu forma de trabajar.",
   },
-  h1: "Software hecho para la forma en que trabaja tu empresa",
+  h1: "Software a la medida de la forma en que trabaja tu empresa",
   intro:
     "Cuando la operación vive en hojas de cálculo, chats y programas que no se hablan entre sí, cada persona tiene una versión distinta de la información. Construimos un sistema que la reúne y sigue tus reglas.",
   visual: "software",

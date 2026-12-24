@@ -1,8 +1,9 @@
 import { servicePages } from "./data/service-pages";
 import { industryPages } from "./data/industry-pages";
+import { localPages } from "./data/local-pages";
 import { privacy } from "./data/privacy";
 
-const contentPages = [...servicePages, ...industryPages];
+const contentPages = [...servicePages, ...industryPages, ...localPages];
 
 export const routePaths = ["/", ...contentPages.map((page) => page.path), privacy.path];
 

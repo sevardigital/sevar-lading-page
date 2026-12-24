@@ -154,9 +154,11 @@ export default function Hero() {
   useParticleCanvas(canvasRef);
 
   return (
+    // The height limit is for search engines: they render on a very tall screen,
+    // and a full-height hero would push every other section out of view.
     <section
       id="inicio"
-      className="relative min-h-[100svh] flex items-center overflow-hidden"
+      className="relative min-h-[min(100svh,1600px)] flex items-center overflow-hidden"
       style={{ backgroundColor: "#080611" }}
     >
       {/* ── Deep Background Gradient ── */}
@@ -220,7 +222,7 @@ export default function Hero() {
       />
 
       {/* ── Main Content ── */}
-      <div className="relative z-10 w-full min-h-[100svh] flex items-center">
+      <div className="relative z-10 w-full min-h-[min(100svh,1600px)] flex items-center">
         <div className="container mx-auto px-6">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-0 items-center pt-24 pb-28 sm:py-32 lg:py-28">
 

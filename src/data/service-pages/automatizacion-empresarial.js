@@ -4,7 +4,7 @@ export default {
     description:
       "Conectamos tus herramientas y automatizamos tareas repetitivas: documentos, reportes, notificaciones y registro de datos. Para empresas en Colombia.",
   },
-  h1: "Automatiza las tareas que tu equipo repite todos los días",
+  h1: "Automatización empresarial para las tareas que tu equipo repite",
   intro:
     "Copiar datos de un correo a una hoja de cálculo, armar el mismo documento, avisar por chat que algo llegó. Conectamos las herramientas que ya usas para que esos pasos ocurran solos.",
   visual: "automation",

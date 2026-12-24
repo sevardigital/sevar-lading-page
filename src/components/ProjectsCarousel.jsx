@@ -91,7 +91,7 @@ export default function ProjectsCarousel() {
                     <div className="relative w-full h-full rounded-3xl overflow-hidden bg-brand-bg">
                       <img
                         src={project.image}
-                        alt={`Interfaz: ${project.title}`}
+                        alt={project.alt}
                         loading="lazy"
                         decoding="async"
                         className="absolute inset-0 w-full h-full object-cover"
