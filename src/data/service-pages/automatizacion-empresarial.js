@@ -2,7 +2,7 @@ export default {
   meta: {
     title: "Automatización de procesos empresariales | Sevar Digital",
     description:
-      "Conectamos tus herramientas y automatizamos tareas repetitivas: documentos, reportes, notificaciones y registro de datos. Para empresas de cualquier país.",
+      "Conectamos tus herramientas y automatizamos tareas repetitivas: documentos, reportes, notificaciones y registro de datos.",
   },
   h1: "Automatización empresarial para las tareas que tu equipo repite",
   intro:

@@ -264,7 +264,7 @@ export default function Hero() {
                 transition={{ duration: 0.7 }}
                 className="mb-5 sm:mb-8 font-bold text-brand-light tracking-tight leading-[1.12] text-balance text-[clamp(1.9rem,9.4vw,3rem)] sm:text-6xl lg:text-5xl xl:text-6xl"
               >
-                Software y{" "}
+                Páginas web, software y{" "}
                 <span
                   className="inline-block pb-[0.12em] -mb-[0.12em]"
                   style={{
@@ -276,7 +276,7 @@ export default function Hero() {
                 >
                   automatización
                 </span>{" "}
-                para empresas de todo el mundo
+                para empresas
               </motion.h1>
 
               {/* Subtitle */}

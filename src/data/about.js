@@ -3,7 +3,6 @@ import { Code2, Cpu, Layers, Sparkles } from "lucide-react";
 export const aboutParagraphs = [
   "Somos Sevar Digital, una empresa tecnológica colombiana enfocada en desarrollar soluciones que generan valor real para los negocios.",
   "Combinamos desarrollo de software, automatización e inteligencia artificial para ayudar a las empresas a operar de manera más eficiente, mejorar la experiencia de sus clientes y crecer mediante la tecnología.",
-  "Atendemos empresas de cualquier ciudad y país: no hace falta que estés cerca para trabajar con nosotros.",
 ];
 
 export const reasons = [

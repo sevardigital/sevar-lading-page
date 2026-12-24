@@ -5,7 +5,7 @@ import { normalizePath, resolveRoute, routePaths } from "./routes";
 const homeMeta = {
   title: "Software y automatización para empresas | Sevar Digital",
   description:
-    "Desarrollo web, software a la medida, automatización de procesos e inteligencia artificial para empresas de cualquier país. Diagnóstico gratuito.",
+    "Desarrollo web, software a la medida, automatización de procesos e inteligencia artificial para empresas. Diagnóstico gratuito.",
 };
 
 const organizationId = `${site.url}#organization`;
