@@ -3,17 +3,15 @@ import { privacy } from "./data/privacy";
 import { normalizePath, resolveRoute, routePaths } from "./routes";
 
 const homeMeta = {
-  title: "Software y automatización en Colombia | Sevar Digital",
+  title: "Software y automatización para empresas | Sevar Digital",
   description:
-    "Desarrollo web, software a la medida, automatización de procesos y inteligencia artificial para empresas en Medellín y toda Colombia.",
+    "Desarrollo web, software a la medida, automatización de procesos e inteligencia artificial para empresas de cualquier país. Diagnóstico gratuito.",
 };
 
 const organizationId = `${site.url}#organization`;
 
-const areaServed = [
-  { "@type": "City", name: "Medellín" },
-  { "@type": "Country", name: "Colombia" },
-];
+// The business serves clients anywhere, so no city or country is declared.
+const areaServed = "Worldwide";
 
 const organization = {
   "@type": "Organization",
@@ -23,7 +21,7 @@ const organization = {
   logo: `${site.url}icons/sevar-icon-512.png`,
   slogan: site.slogan,
   description:
-    "Empresa tecnológica colombiana de desarrollo de software, automatización e inteligencia artificial para empresas.",
+    "Empresa tecnológica de desarrollo de software, automatización e inteligencia artificial para empresas.",
   areaServed,
   knowsAbout: [
     "Desarrollo de software",
@@ -37,7 +35,7 @@ const organization = {
     contactType: "sales",
     telephone: `+${site.whatsapp.number}`,
     email: site.email,
-    areaServed: "CO",
+    areaServed,
     availableLanguage: "es",
   },
   sameAs: Object.values(site.social).filter(Boolean),
@@ -48,7 +46,7 @@ const website = {
   "@id": `${site.url}#website`,
   name: site.name,
   url: site.url,
-  inLanguage: "es-CO",
+  inLanguage: "es",
   publisher: { "@id": organizationId },
 };
 
@@ -63,7 +61,7 @@ function getCrumbs(service, url) {
     : { name: "Servicios", item: `${site.url}#servicios` };
   return [
     { name: "Inicio", item: site.url },
-    ...(service.isLocal ? [] : [parent]),
+    parent,
     { name: service.title, item: url },
   ];
 }
@@ -75,7 +73,7 @@ function buildStructuredData(service, url, { title, description }) {
     url,
     name: title,
     description,
-    inLanguage: "es-CO",
+    inLanguage: "es",
     isPartOf: { "@id": website["@id"] },
     about: { "@id": service ? `${url}#service` : organizationId },
   };
@@ -93,7 +91,7 @@ function buildStructuredData(service, url, { title, description }) {
       description: service.meta.description,
       url,
       provider: { "@id": organizationId },
-      areaServed: service.isLocal ? areaServed[0] : areaServed,
+      areaServed,
     },
     {
       "@type": "BreadcrumbList",

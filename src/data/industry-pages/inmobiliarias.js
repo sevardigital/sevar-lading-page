@@ -1,9 +1,9 @@
 export default {
   title: "Software para inmobiliarias",
   meta: {
-    title: "Software para inmobiliarias en Colombia | Sevar Digital",
+    title: "Software para inmobiliarias | Sevar Digital",
     description:
-      "Portal de inmuebles, CRM, seguimiento de interesados y documentos automáticos para inmobiliarias en Colombia. Menos seguimiento a mano.",
+      "Portal de inmuebles, CRM, seguimiento de interesados y documentos automáticos para inmobiliarias. Menos seguimiento a mano.",
   },
   h1: "Software para inmobiliarias que no deja interesados sin respuesta",
   intro:

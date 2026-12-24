@@ -9,11 +9,10 @@ import OpenScope from "../components/OpenScope";
 import CTASection from "../components/CTASection";
 import Footer from "../components/Footer";
 
-// Also renders the industry and city pages, which have no matching option in the form
+// Also renders the industry pages, which have no matching option in the form
 export default function ServicePage({ service }) {
-  const [selectedService, setSelectedService] = useState(service.isIndustry || service.isLocal ? "" : service.title);
-  const topic =
-    service.topic ?? (service.isIndustry ? service.title.toLowerCase() : `el servicio: ${service.title}`);
+  const [selectedService, setSelectedService] = useState(service.isIndustry ? "" : service.title);
+  const topic = service.isIndustry ? service.title.toLowerCase() : `el servicio: ${service.title}`;
 
   return (
     <MotionConfig reducedMotion="user">

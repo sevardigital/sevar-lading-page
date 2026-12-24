@@ -1,7 +1,6 @@
 import { Facebook, Instagram, Linkedin, Mail, Music2, Phone, Youtube } from "lucide-react";
 import logo from "../assets/brand/logo-symbol.webp";
 import { buildWhatsappUrl, site } from "../config/site";
-import { localPages } from "../data/local-pages";
 import { privacy } from "../data/privacy";
 import { services } from "../data/services";
 
@@ -105,13 +104,6 @@ export default function Footer({ isHome = true, hasContactForm = true }) {
                 <li key={link.label}>
                   <a href={sectionHref(link.href)} className={linkClass}>
                     {link.label}
-                  </a>
-                </li>
-              ))}
-              {localPages.map(({ path, title }) => (
-                <li key={path}>
-                  <a href={path} className={linkClass}>
-                    {title}
                   </a>
                 </li>
               ))}

@@ -1,8 +1,8 @@
 export default {
   meta: {
-    title: "Páginas web para empresas en Colombia | Sevar Digital",
+    title: "Páginas web para empresas | Sevar Digital",
     description:
-      "Diseño y desarrollo de páginas web, catálogos y tiendas en línea para empresas en Colombia. Claras, adaptadas a celular y preparadas para buscadores.",
+      "Diseño y desarrollo de páginas web, catálogos y tiendas en línea para empresas. Claras, adaptadas a celular y preparadas para buscadores.",
   },
   h1: "Páginas web para empresas que explican bien lo que hacen",
   intro:

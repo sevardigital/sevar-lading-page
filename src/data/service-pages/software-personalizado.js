@@ -1,6 +1,6 @@
 export default {
   meta: {
-    title: "Desarrollo de software a la medida en Colombia | Sevar Digital",
+    title: "Desarrollo de software a la medida | Sevar Digital",
     description:
       "Desarrollamos software a la medida para empresas: CRM, reservas, inventarios y paneles de control que se adaptan a tu forma de trabajar.",
   },

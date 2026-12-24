@@ -3,7 +3,7 @@ export default {
   meta: {
     title: "Software para empresas de servicios | Sevar Digital",
     description:
-      "CRM, documentos automáticos y seguimiento de proyectos para empresas de servicios en Colombia. Menos tareas repetidas y más control.",
+      "CRM, documentos automáticos y seguimiento de proyectos para empresas de servicios. Menos tareas repetidas y más control.",
   },
   h1: "Software para empresas de servicios: del primer contacto al cobro",
   intro:

@@ -276,7 +276,7 @@ export default function Hero() {
                 >
                   automatización
                 </span>{" "}
-                para empresas en Colombia
+                para empresas de todo el mundo
               </motion.h1>
 
               {/* Subtitle */}

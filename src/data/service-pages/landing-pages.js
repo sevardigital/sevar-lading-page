@@ -2,7 +2,7 @@ export default {
   meta: {
     title: "Landing pages para campañas y lanzamientos | Sevar Digital",
     description:
-      "Diseñamos landing pages para campañas, lanzamientos y captación de prospectos en Colombia: un mensaje claro, una sola acción y un diseño pensado para celular.",
+      "Diseñamos landing pages para campañas, lanzamientos y captación de prospectos: un mensaje claro, una sola acción y un diseño pensado para celular.",
   },
   h1: "Landing pages para que tu campaña tenga a dónde llegar",
   intro:

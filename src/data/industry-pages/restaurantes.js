@@ -1,9 +1,9 @@
 export default {
   title: "Software para restaurantes",
   meta: {
-    title: "Software para restaurantes en Colombia | Sevar Digital",
+    title: "Software para restaurantes | Sevar Digital",
     description:
-      "Menú digital, pedidos, domicilios, reservas e inventario para restaurantes en Colombia. Empieza por lo que más tiempo le quita a tu equipo.",
+      "Menú digital, pedidos, domicilios, reservas e inventario para restaurantes. Empieza por lo que más tiempo le quita a tu equipo.",
   },
   h1: "Software para restaurantes: pedidos, reservas e inventario en orden",
   intro:
