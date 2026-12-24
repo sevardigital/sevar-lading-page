@@ -2,6 +2,7 @@ import React from "react";
 import { createRoot, hydrateRoot } from "react-dom/client";
 import { flushSync } from "react-dom";
 import App from "./App";
+import { rememberCampaign } from "./services/leads";
 import "./index.css";
 
 const container = document.getElementById("root");
@@ -22,6 +23,8 @@ if (container.firstElementChild) {
     document.getElementById(window.location.hash.slice(1))?.scrollIntoView({ behavior: "instant" });
   }
 }
+
+rememberCampaign();
 
 // Tells the inline script in index.html that the app took over the page
 window.__appReady = true;

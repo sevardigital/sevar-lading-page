@@ -42,13 +42,17 @@ random values while rendering.
 `nginx.conf`). In Dokploy, choose the Dockerfile build type and point the domain to
 port 8080. Files outside the list in `.dockerignore` do not reach the image.
 
-To send leads to an endpoint, pass `VITE_LEADS_ENDPOINT` as a build argument, not as a
-runtime variable.
+`VITE_LEADS_ENDPOINT` is a build argument, not a runtime variable. The Dockerfile already
+points it to the CRM.
 
 ## Contact form
 
-By default the form opens WhatsApp with the message prefilled. To send leads to a
-CRM or an AI agent, set `VITE_LEADS_ENDPOINT` at build time to a URL that accepts a
-JSON `POST`. The payload is defined in `src/services/leads.js`.
+With `VITE_LEADS_ENDPOINT` the form stores the request in the CRM and then offers
+WhatsApp. If the CRM fails, the visitor still gets the WhatsApp link. Without the
+variable, as in local development, it opens WhatsApp with the message prefilled. The
+payload is in `src/services/leads.js`; the CRM side is migration 012 of `sevar-crm`.
+
+When the policy text changes, change `version` in `src/data/privacy.js`: it is saved
+with every request as proof of what was accepted.
 
 The variable is public in the browser bundle. Keep credentials on the server.
