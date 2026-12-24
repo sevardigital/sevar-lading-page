@@ -2,20 +2,22 @@ import { useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { otherProject, services } from "../data/services";
 import { buildWhatsappUrl } from "../config/site";
+import { track } from "../services/analytics";
 import { privacy } from "../data/privacy";
-import { buildLead, buildLeadMessage, hasLeadsEndpoint, submitLead } from "../services/leads";
+import { buildLeadMessage, hasLeadsEndpoint, submitLead, trimLead } from "../services/leads";
 
-const emptyValues = { name: "", company: "", email: "", phone: "", message: "" };
+const emptyValues = { name: "", company: "", email: "", phone: "", message: "", consent: false };
 
 function validate(values) {
   const errors = {};
-  if (!values.name.trim()) errors.name = "Escribe tu nombre.";
+  if (values.name.trim().length < 2) errors.name = "Escribe tu nombre.";
   if (!values.email.trim()) errors.email = "Escribe tu correo electrónico.";
   else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(values.email.trim()))
     errors.email = "Revisa el correo. Ejemplo: nombre@empresa.com";
   if (values.phone.trim() && !/^\+?[\d\s()-]{7,20}$/.test(values.phone.trim()))
     errors.phone = "Revisa el teléfono. Usa solo números.";
-  if (!values.message.trim()) errors.message = "Cuéntanos brevemente qué necesitas.";
+  if (values.message.trim().length < 3) errors.message = "Cuéntanos brevemente qué necesitas.";
+  if (hasLeadsEndpoint && !values.consent) errors.consent = "Marca la casilla para que podamos guardar tu solicitud.";
   return errors;
 }
 
@@ -51,14 +53,22 @@ function Field({ as: Control = "input", name, label, optional, error, children, 
 
 export default function ContactForm({ service, onServiceChange }) {
   const formRef = useRef(null);
+  const requestId = useRef(null);
+  const started = useRef(false);
   const [values, setValues] = useState(emptyValues);
   const [errors, setErrors] = useState({});
   // status: idle | sending | whatsapp | sent | failed
   const [result, setResult] = useState({ status: "idle" });
 
-  const handleChange = ({ target: { name, value } }) => {
+  const handleChange = ({ target: { name, type, checked, value: text } }) => {
+    const value = type === "checkbox" ? checked : text;
     setValues((prev) => ({ ...prev, [name]: value }));
     setErrors((prev) => ({ ...prev, [name]: undefined }));
+    requestId.current = null; // different content is a different request
+    if (!started.current) {
+      started.current = true;
+      track("form_start");
+    }
   };
 
   const bind = (name) => ({
@@ -79,14 +89,22 @@ export default function ContactForm({ service, onServiceChange }) {
       return;
     }
 
-    const lead = buildLead({ ...values, service });
+    const { consent: _consent, ...fields } = values;
+    const lead = trimLead({ ...fields, service });
+    requestId.current ??= crypto.randomUUID();
     setResult({ status: "sending" });
     try {
-      const { channel, whatsappUrl } = await submitLead(lead);
+      const { channel, whatsappUrl } = await submitLead(lead, {
+        id: requestId.current,
+        trap: formRef.current.elements.website.value,
+      });
       if (channel === "whatsapp") {
+        track("form_whatsapp_open", { service });
         setResult({ status: "whatsapp", whatsappUrl });
       } else {
-        setResult({ status: "sent" });
+        track("generate_lead", { service });
+        requestId.current = null;
+        setResult({ status: "sent", whatsappUrl });
         setValues(emptyValues);
         onServiceChange("");
       }
@@ -110,9 +128,9 @@ export default function ContactForm({ service, onServiceChange }) {
       </h3>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-        <Field label="Nombre" autoComplete="name" required {...bind("name")} />
-        <Field label="Empresa" optional autoComplete="organization" {...bind("company")} />
-        <Field label="Correo electrónico" type="email" autoComplete="email" required {...bind("email")} />
+        <Field label="Nombre" autoComplete="name" required maxLength={150} {...bind("name")} />
+        <Field label="Empresa" optional autoComplete="organization" maxLength={200} {...bind("company")} />
+        <Field label="Correo electrónico" type="email" autoComplete="email" required maxLength={200} {...bind("email")} />
         <Field label="Teléfono" optional type="tel" autoComplete="tel" {...bind("phone")} />
       </div>
 
@@ -134,7 +152,52 @@ export default function ContactForm({ service, onServiceChange }) {
         <option value={otherProject}>{otherProject}</option>
       </Field>
 
-      <Field as="textarea" label="¿Qué necesitas resolver?" rows={4} required {...bind("message")} />
+      <Field as="textarea" label="¿Qué necesitas resolver?" rows={4} required maxLength={2900} {...bind("message")} />
+
+      {/* Storing the request needs express permission; without the CRM nothing is stored */}
+      {hasLeadsEndpoint ? (
+        <div>
+          <label htmlFor="contact-consent" className="flex gap-3 text-sm text-gray-300 leading-relaxed">
+            <input
+              id="contact-consent"
+              name="consent"
+              type="checkbox"
+              required
+              checked={values.consent}
+              onChange={handleChange}
+              aria-invalid={Boolean(errors.consent)}
+              aria-describedby={errors.consent ? "contact-consent-error" : undefined}
+              className="mt-0.5 w-5 h-5 shrink-0 accent-brand-primary"
+            />
+            <span>
+              Autorizo el uso de mis datos para responder mi solicitud, según la{" "}
+              <a href={privacy.path} target="_blank" rel="noopener" className="text-brand-secondary underline">
+                política de tratamiento de datos
+              </a>
+              .
+            </span>
+          </label>
+          {errors.consent && (
+            <p id="contact-consent-error" className="mt-2 text-sm text-red-300">
+              {errors.consent}
+            </p>
+          )}
+        </div>
+      ) : (
+        <p className="text-sm text-gray-400">
+          Al continuar, autorizas el uso de tus datos para responder tu solicitud, según nuestra{" "}
+          <a href={privacy.path} className="text-brand-secondary underline">
+            política de tratamiento de datos
+          </a>
+          .
+        </p>
+      )}
+
+      {/* Trap for bots: people never see it or reach it with the keyboard */}
+      <div className="hidden" aria-hidden="true">
+        <label htmlFor="contact-website">No llenes este campo</label>
+        <input id="contact-website" name="website" tabIndex={-1} autoComplete="off" />
+      </div>
 
       <button
         type="submit"
@@ -145,13 +208,6 @@ export default function ContactForm({ service, onServiceChange }) {
         <ArrowRight size={20} aria-hidden="true" />
       </button>
 
-      <p className="text-sm text-gray-400">
-        Al continuar, autorizas el uso de tus datos para responder tu solicitud, según nuestra{" "}
-        <a href={privacy.path} className="text-brand-secondary underline">
-          política de tratamiento de datos
-        </a>
-        .
-      </p>
 
       {!hasLeadsEndpoint && (
         <p className="text-sm text-gray-400">
@@ -168,7 +224,15 @@ export default function ContactForm({ service, onServiceChange }) {
             </a>
           </>
         )}
-        {result.status === "sent" && "Recibimos tu solicitud. Te contactaremos pronto."}
+        {result.status === "sent" && (
+          <>
+            Recibimos tu solicitud y te contactaremos. Si prefieres adelantar la conversación,{" "}
+            <a href={result.whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-brand-secondary underline">
+              continúa por WhatsApp
+            </a>
+            .
+          </>
+        )}
         {result.status === "failed" && (
           <>
             No pudimos enviar tu solicitud.{" "}

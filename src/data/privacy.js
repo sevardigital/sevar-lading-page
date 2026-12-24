@@ -1,9 +1,14 @@
 import { site } from "../config/site";
 
-// Must describe what the site really does. Review it before adding analytics,
-// cookies or VITE_LEADS_ENDPOINT.
+// Must describe what the site really does, so two sections depend on the build
+// variables that turn on the CRM and Google Analytics.
+const storesRequests = Boolean(import.meta.env.VITE_LEADS_ENDPOINT);
+const usesAnalytics = Boolean(import.meta.env.VITE_GA4_ID);
+
 export const privacy = {
   path: "/privacidad",
+  // Saved with every request as proof of the text that was accepted. Change it with the text.
+  version: "2026-12-24",
   title: "Política de tratamiento de datos personales",
   meta: {
     title: "Política de tratamiento de datos | Sevar Digital",
@@ -27,9 +32,14 @@ export const privacy = {
     },
     {
       title: "Cómo funciona el formulario",
-      paragraphs: [
-        "El formulario prepara un mensaje y abre WhatsApp. Este sitio no guarda lo que escribes: lo recibimos solo si envías el mensaje desde WhatsApp.",
-      ],
+      paragraphs: storesRequests
+        ? [
+            "Al enviarlo, tu solicitud se guarda en nuestro sistema de clientes, en un servidor que administramos nosotros. Guardamos también la página desde la que escribiste, la fecha, la versión de esta política que aceptaste y, si llegaste por un anuncio, el nombre de la campaña.",
+            "Después puedes continuar por WhatsApp si quieres. Es opcional.",
+          ]
+        : [
+            "El formulario prepara un mensaje y abre WhatsApp. Este sitio no guarda lo que escribes: lo recibimos solo si envías el mensaje desde WhatsApp.",
+          ],
     },
     {
       title: "Para qué los usamos",
@@ -46,8 +56,15 @@ export const privacy = {
       ],
     },
     {
+      id: "cookies",
       title: "Cookies",
-      paragraphs: ["Este sitio no usa cookies de publicidad ni de seguimiento."],
+      paragraphs: usesAnalytics
+        ? [
+            "Si aceptas, usamos cookies de Google Analytics para contar visitas y saber qué páginas y botones se usan. Google procesa esos datos fuera de Colombia. No le enviamos tu nombre, correo, teléfono ni lo que escribes en el formulario.",
+            "Si no aceptas, no se carga. Puedes cambiar tu respuesta cuando quieras. No usamos cookies de publicidad.",
+          ]
+        : ["Este sitio no usa cookies de publicidad ni de seguimiento."],
+      hasConsentButton: usesAnalytics,
     },
     {
       title: "Cuánto tiempo los conservamos",

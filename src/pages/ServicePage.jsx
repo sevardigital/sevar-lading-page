@@ -8,10 +8,17 @@ import RelatedServices from "../components/service/RelatedServices";
 import OpenScope from "../components/OpenScope";
 import CTASection from "../components/CTASection";
 import Footer from "../components/Footer";
+import { getServiceById } from "../data/service-pages";
 
-// Also renders the industry pages, which have no matching option in the form
+function getFormOption({ isIndustry, serviceId, title }) {
+  if (isIndustry) return "";
+  return serviceId ? getServiceById(serviceId).title : title;
+}
+
+// Also renders the industry pages, which have no matching option in the form,
+// and the solution pages, which use the option of the service they belong to
 export default function ServicePage({ service }) {
-  const [selectedService, setSelectedService] = useState(service.isIndustry ? "" : service.title);
+  const [selectedService, setSelectedService] = useState(getFormOption(service));
   const topic = service.isIndustry ? service.title.toLowerCase() : `el servicio: ${service.title}`;
 
   return (

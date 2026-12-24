@@ -4,9 +4,11 @@ WORKDIR /site
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY . .
-# Public URL that receives contact form leads. Empty: the form opens WhatsApp.
+# Public values, both optional. Without the first the form opens WhatsApp;
+# without the second there is no analytics and no cookie banner.
 ARG VITE_LEADS_ENDPOINT=
-ENV VITE_LEADS_ENDPOINT=$VITE_LEADS_ENDPOINT
+ARG VITE_GA4_ID=
+ENV VITE_LEADS_ENDPOINT=$VITE_LEADS_ENDPOINT VITE_GA4_ID=$VITE_GA4_ID
 RUN npm run build
 
 FROM nginxinc/nginx-unprivileged:stable-alpine
