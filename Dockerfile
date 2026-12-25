@@ -4,8 +4,8 @@ WORKDIR /site
 COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts --no-audit --no-fund
 COPY . .
-# Public URL that receives contact form leads. Empty: the form opens WhatsApp.
-ARG VITE_LEADS_ENDPOINT=
+# Public URL of the CRM that stores the contact form. Empty: the form opens WhatsApp.
+ARG VITE_LEADS_ENDPOINT=https://crm.sevardigital.com/api/publico/solicitud
 ENV VITE_LEADS_ENDPOINT=$VITE_LEADS_ENDPOINT
 RUN npm run build
 

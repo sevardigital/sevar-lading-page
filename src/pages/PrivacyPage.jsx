@@ -16,7 +16,7 @@ export default function PrivacyPage() {
             <section key={section.title} className="mt-10 md:mt-12">
               <h2 className="text-xl md:text-2xl font-semibold text-brand-light mb-3">{section.title}</h2>
               {section.paragraphs?.map((text) => (
-                <p key={text} className="text-gray-300 leading-relaxed [overflow-wrap:anywhere]">{text}</p>
+                <p key={text} className="text-gray-300 leading-relaxed [overflow-wrap:anywhere] [&+p]:mt-3">{text}</p>
               ))}
               {section.items && (
                 <ul className="list-disc pl-5 space-y-2 text-gray-300 leading-relaxed marker:text-brand-secondary">

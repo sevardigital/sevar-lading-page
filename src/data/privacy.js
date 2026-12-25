@@ -1,9 +1,13 @@
 import { site } from "../config/site";
 
-// Must describe what the site really does. Review it before adding analytics,
-// cookies or VITE_LEADS_ENDPOINT.
+// Must describe what the site really does. Review it before adding analytics or
+// cookies. The form section depends on the variable that connects the CRM.
+const storesRequests = Boolean(import.meta.env.VITE_LEADS_ENDPOINT);
+
 export const privacy = {
   path: "/privacidad",
+  // Saved with every request as proof of the text that was accepted. Change it with the text.
+  version: "2026-12-24",
   title: "Política de tratamiento de datos personales",
   meta: {
     title: "Política de tratamiento de datos | Sevar Digital",
@@ -20,21 +24,26 @@ export const privacy = {
     {
       title: "Qué datos recibimos",
       items: [
-        "Los que escribes en el formulario: nombre, correo, mensaje y, si quieres, empresa, teléfono y servicio de interés.",
+        "Los que escribes en el formulario: nombre, correo, teléfono, mensaje y, si quieres, empresa y servicio de interés.",
         "Los que nos compartes al escribirnos por WhatsApp o por correo.",
         "Datos técnicos de la visita, como la dirección IP y la página consultada, que el servidor puede registrar por seguridad y funcionamiento.",
       ],
     },
     {
       title: "Cómo funciona el formulario",
-      paragraphs: [
-        "El formulario prepara un mensaje y abre WhatsApp. Este sitio no guarda lo que escribes: lo recibimos solo si envías el mensaje desde WhatsApp.",
-      ],
+      paragraphs: storesRequests
+        ? [
+            "Al enviarlo, tu solicitud se guarda en nuestro sistema de clientes, en un servidor que administramos nosotros. Guardamos también la página desde la que escribiste, la fecha, la versión de esta política que aceptaste y, si llegaste por un anuncio, el nombre de la campaña.",
+            "Después puedes continuar por WhatsApp si quieres. Es opcional.",
+          ]
+        : [
+            "El formulario prepara un mensaje y abre WhatsApp. Este sitio no guarda lo que escribes: lo recibimos solo si envías el mensaje desde WhatsApp.",
+          ],
     },
     {
       title: "Para qué los usamos",
       items: [
-        "Responder tu consulta y preparar una propuesta o cotización.",
+        "Responder tu consulta, por teléfono o por correo, y preparar una propuesta o cotización.",
         "Hacer seguimiento a la solicitud que nos hiciste.",
         "Cumplir obligaciones legales y contractuales, si llegas a ser cliente.",
       ],
