@@ -262,11 +262,11 @@ export default function Hero() {
                 initial={{ y: 24 }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.7 }}
-                className="mb-5 sm:mb-8 font-bold text-brand-light tracking-tight leading-[1.12] text-balance text-[clamp(1.9rem,9.4vw,3rem)] sm:text-6xl lg:text-5xl xl:text-6xl"
+                className="mb-5 sm:mb-7 font-bold text-brand-light tracking-tight leading-[1.08] text-[clamp(1.75rem,calc((100vw_-_3rem)/8.1),3.75rem)] sm:text-6xl lg:text-[3.5rem] xl:text-7xl"
               >
-                Páginas web, software y{" "}
+                <span className="block whitespace-nowrap">Digitalizamos y</span>{" "}
                 <span
-                  className="inline-block pb-[0.12em] -mb-[0.12em]"
+                  className="block w-fit whitespace-nowrap pb-[0.12em] -mb-[0.12em]"
                   style={{
                     background: "linear-gradient(125deg, #C084FC 0%, #A855F7 45%, #7C3AED 100%)",
                     WebkitBackgroundClip: "text",
@@ -274,9 +274,9 @@ export default function Hero() {
                     backgroundClip: "text",
                   }}
                 >
-                  automatización
+                  automatizamos
                 </span>{" "}
-                para empresas
+                <span className="block whitespace-nowrap">tu negocio.</span>
               </motion.h1>
 
               {/* Subtitle */}
@@ -284,12 +284,11 @@ export default function Hero() {
                 initial={{ y: 18 }}
                 animate={{ y: 0 }}
                 transition={{ duration: 0.7 }}
-                className="mb-7 sm:mb-10 max-w-lg text-base leading-7 sm:text-[1.1rem] sm:leading-[1.85]"
+                className="mb-7 sm:mb-10 max-w-xl text-base leading-7 text-balance sm:text-lg sm:leading-8"
                 style={{ color: "#BDBDBD" }}
               >
-                Creamos sitios web, sistemas a la medida y agentes de inteligencia artificial
-                que le quitan trabajo repetitivo a tu equipo. Cuéntanos qué quieres mejorar y
-                te proponemos por dónde empezar.
+                Desarrollamos software, páginas web y soluciones de inteligencia artificial para
+                ayudarte a vender más, optimizar tus procesos y hacer crecer tu empresa.
               </motion.p>
 
               {/* CTA Buttons */}
